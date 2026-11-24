@@ -1,0 +1,143 @@
+# DECISIONS
+
+Recorded decisions for Aphorm. Newest first. See `SPEC.md` for requirements and
+`PLAN.md` for the task order.
+
+## 2026-11-24 — Colour tokens adjusted for contrast
+
+**Changed** four colour values away from the Figma originals, because
+`SPEC.md` §9.4 asks for WCAG AA and two of the source values failed it:
+
+| Token | Figma | Shipped | Why |
+|---|---|---|---|
+| `--outline` | `#7e747d` | `#756b74` | 4.05–4.49:1 → 4.61–5.11:1 on `--surface` |
+| `--placeholder-on-light` | *(none)* | `#756b74` | Figma `#cfc3cd` is 1.70:1 on white |
+| `--gold-deep` | *(none)* | `#5f4815` | was a hard-coded hover hex in `ui.css` |
+| `--shadow-lifted` | *(none)* | `0 10px 15px -3px rgba(0,0,0,.1)` | was a hard-coded `drop-shadow` in `Tenets.css` |
+
+`--placeholder` (`#cfc3cd`) is retained for the dark input in the Grand
+Invitation, where it measures 8.62:1. The focus ring inside that dark section
+was also switched to `--gold-light`, since `--gold` on `--primary` is 2.86:1
+and sits under the 3:1 non-text floor.
+
+These are deliberate deviations from the design file, not oversights.
+
+## 2026-11-24 — Unused design tokens kept
+
+**Retained** `--space-xs`, `--space-sm`, `--space-md`, `--space-lg`,
+`--space-xl`, `--reading-max` and `--leading-quote` even though no rule uses
+them yet. `SPEC.md` §5 promises a spacing scale, and the sections currently
+carry the Figma file's own rem values. Retrofitting them now would churn every
+section's CSS for no visual change; adopt them when the next section is built.
+
+## 2026-11-24 — Tablet bento stays two-column
+
+**Read** the ambiguous `SPEC.md` §8 line — "bento collapses 2-col → stacked" —
+as: two columns through the whole tablet band (768–1023), single column below
+768. The Figma grid is 12 columns with A/B on row 1 and C/D on row 2, so
+keeping two columns at tablet is the closer match. Recorded because the spec
+wording could also be read the other way.
+
+## 2026-11-24 — No-JS fallback and favicon added
+
+**Closed** two gaps the audits found against `SPEC.md`:
+
+- **§10 wants the page readable without JavaScript; §2 says client-rendered
+  SPA.** Resolved with a `<noscript>` block in `index.html` carrying the H1,
+  the subtitle and the primary CTA, styled from token variables with literal
+  fallbacks. It only shows when scripting is off, so it costs nothing at runtime.
+- **§9.9 requires no 404s on load**, but no `<link rel="icon">` existed, so
+  `/favicon.ico` failed on every request. Added `public/favicon.svg` — a
+  hand-drawn plum tile with a gold "A", matching the `Insignia` primitive.
+
+## 2026-11-24 — Success copy claims a reservation that never happens (accepted)
+
+**Accepted** a known conflict between `SPEC.md` §7 and the Figma wording, on the
+user's instruction to ship as-is. The security audit flagged it: the invitation
+form confirms with "Your private vault is reserved. Watch for the seal." and the
+sandbox with "Sealed into the private ledger." plus a folio number, while
+nothing is stored or transmitted — there is no backend, no `fetch`, no
+`localStorage`, no cookies. `SPEC.md` §7 requires that the confirmation "must
+not imply a real account was created"; the copy does exactly that.
+
+**Why it stands:** the strings are verbatim from the Figma file, and the
+"Figma is the source of truth" decision outranks the spec here. Rewording would
+break visual fidelity for a page whose entire purpose this pass is to reproduce
+that design.
+
+**What this does not excuse:** it is not a vulnerability — no data is collected,
+so nothing can leak. It is a copy-honesty issue only.
+
+**Revisit when** a real backend exists. At that point either wire the form to
+it (making the copy true) or rewrite both strings. Until then, do not re-flag
+this in review; it is a recorded, deliberate exception.
+
+## 2026-11-24 — Build the landing page from the Figma file
+
+**Decided** to treat the Figma file
+(`9DSSNDowUjQc7OUk3NmkGp`, node `1:3`) as the visual source of truth over the
+prose in the design brief wherever the two disagreed. The brief is the product
+specification; the Figma file is the design specification.
+
+## 2026-11-24 — React + TypeScript + Vite
+
+**Chose** React 19 + TypeScript + Vite when asked to pick the stack. The brief
+preferred React and reusable components; Vite keeps the build to a single
+command and avoids framework conventions a one-page site does not need. The
+project previously had no build step — this adds `package.json`, `src/`, and a
+`dist/` output, so Cloudflare deploy settings change to build command
+`npm run build`, output directory `dist`.
+
+## 2026-11-24 — Fonts via Google Fonts CDN
+
+**Chose** a single `<link>` in `index.html` over self-hosting the WOFF2 files.
+Zero dependencies and no asset pipeline, at the cost of an external runtime
+request. `tokens.css` carries serif/sans fallback stacks so the layout holds if
+the CDN is unreachable.
+
+## 2026-11-24 — Landing page only, for now
+
+**Scoped** this pass to the seven sections the Figma file actually designs.
+Authentication, the library/dashboard, the thought editor, thought detail,
+collections and rediscovery from the brief are deliberately not built; the
+brief stays on file as the specification for a later phase.
+
+## 2026-11-24 — The Public Salon stays as the fourth pillar
+
+**Kept** "The Public Salon" as Chamber IV because the Figma card is designed
+and written, even though the brief lists "Rediscovery & Connections" as the
+fourth product pillar. The user confirmed the Figma design wins.
+
+## 2026-11-24 — Header, footer and insignia are inventions
+
+**Added** three elements the Figma file does not contain:
+
+- **Header.** The Figma root reserves an 80px band (`pt-80px`) with nothing in
+  it. Filled with a wordmark, the insignia and four anchor links.
+- **Footer.** No footer exists in the file. Added one carrying the tagline,
+  the same anchor links, and the original `- Lucifer516-sudoer` signature from
+  the repo's first commit.
+- **Insignia.** Both logo objects in Figma are named "Aphorm Royal Insignia
+  Logo" but export as empty boxes — there is no artwork to extract. The
+  rendered mark is a hand-drawn inline SVG: a plum `#3d1a45` rounded tile with
+  a `#ffdea5` serif "A".
+
+All three are deliberate deviations, not oversights. Each should be re-checked
+against Figma if a logo asset is ever added to the file.
+
+## 2026-11-24 — `DESIGN.md` palette conflict left unresolved
+
+**Noted** that `DESIGN.md`'s YAML frontmatter and its prose disagree on the
+core palette: frontmatter gives `primary #26042f`, `secondary #775a19`,
+`tertiary #320009`; the prose claims `#3D1A45`, `#C5A059`, `#8E2838`. The
+frontmatter matches the Figma file exactly, so `src/styles/tokens.css` was built
+from the frontmatter/Figma and the prose was ignored. The prose has not been
+corrected — that is a separate cleanup.
+
+## 2026-11-24 — `DESIGN.md` stays untracked for now
+
+**Left** `DESIGN.md` untracked (`git status` → `?? DESIGN.md`), continuing the
+call recorded in `JOURNAL.md`. It describes an unimplemented design system and
+partly contradicts what now exists in `tokens.css`; committing it as-is would
+make it look authoritative. Either correct it and commit, or replace it with a
+pointer to `tokens.css`.
