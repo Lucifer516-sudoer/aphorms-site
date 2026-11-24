@@ -1,0 +1,194 @@
+/* Section 7 — Grand Invitation & Seal of Access */
+
+.invite {
+  position: relative;
+  overflow: hidden;
+  background: var(--primary);
+  padding-block: var(--section-pad-y-lg);
+}
+
+.invite__halo {
+  position: absolute;
+  bottom: -192px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 800px;
+  height: 500px;
+  border-radius: 50%;
+  background: rgba(119, 90, 25, 0.15);
+  filter: blur(64px);
+  pointer-events: none;
+}
+
+.invite__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.invite__emblem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  background: var(--primary-container);
+  border-radius: var(--radius-lg);
+}
+
+.invite__title {
+  max-width: 20ch;
+  margin-top: 2rem;
+  font-size: var(--text-h2-lg);
+  line-height: var(--leading-h2-lg);
+  letter-spacing: var(--tracking-h2-lg);
+  font-weight: 400;
+  color: var(--surface);
+}
+
+.invite__sub {
+  max-width: 36rem;
+  margin-top: 1.5rem;
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: var(--text-body-lg);
+  line-height: var(--leading-body-lg);
+  color: var(--ink-on-dark);
+}
+
+/* ---- Form ---- */
+.invite__form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 448px;
+  margin-top: 2.5rem;
+}
+
+.invite__input {
+  flex: 1 1 14rem;
+  min-width: 0;
+  padding: 1.1875rem 1.25rem; /* py19 px20 */
+  border: 1px solid transparent;
+  background: var(--primary-container);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--surface);
+}
+
+.invite__input::placeholder {
+  color: var(--placeholder);
+}
+
+.invite__input:focus-visible {
+  border-color: var(--gold-light);
+}
+
+/*
+ * global.css draws focus outlines in --gold, which is only 2.86:1 against
+ * --primary — under the 3:1 non-text floor (WCAG 1.4.11). Use the pale gold
+ * inside this dark band instead.
+ */
+.invite :focus-visible {
+  outline-color: var(--gold-light);
+}
+
+.invite__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1.125rem 1.5rem;
+  border: 0;
+  background: var(--gold);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-ui);
+  font-size: var(--text-button);
+  line-height: var(--leading-button);
+  font-weight: 500;
+  letter-spacing: var(--tracking-button);
+  text-transform: uppercase;
+  color: var(--surface-card);
+  cursor: pointer;
+  transition: filter var(--duration) var(--ease);
+}
+
+.invite__cta:hover {
+  filter: brightness(1.08);
+}
+
+.invite__status {
+  min-height: 1.25rem;
+  margin-top: 1rem;
+  font-family: var(--font-ui);
+  font-size: var(--text-eyebrow);
+  line-height: var(--leading-eyebrow);
+  font-weight: 600;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--gold-pale);
+}
+
+.invite__status--error {
+  color: var(--error-text);
+}
+
+/* ---- Guarantee badges ---- */
+.invite__guarantees {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.invite__guarantees li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-ui);
+  font-size: var(--text-eyebrow);
+  line-height: var(--leading-eyebrow);
+  font-weight: 600;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--on-dark-muted);
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+  .invite__title {
+    font-size: 2rem;
+    line-height: 1.25;
+  }
+
+  .invite__form {
+    flex-direction: column;
+  }
+
+  /*
+   * In a column container the flex-basis applies to the HEIGHT, so
+   * `flex: 1 1 14rem` above would render the one-line email field 224px tall.
+   */
+  .invite__input {
+    flex: 0 0 auto;
+  }
+
+  .invite__cta {
+    width: 100%;
+  }
+
+  .invite__guarantees {
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+}

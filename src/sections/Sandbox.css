@@ -1,0 +1,247 @@
+/* Section 6 — Interactive Taste Test (Live Sandbox) */
+
+.sandbox {
+  background: var(--surface-low);
+  padding-block: var(--section-pad-y);
+}
+
+.sandbox__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3.5rem;
+  max-width: 896px;
+}
+
+.sandbox__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 768px;
+  text-align: center;
+}
+
+.sandbox__label {
+  margin-bottom: 0.75rem;
+  font-family: var(--font-ui);
+  font-size: var(--text-eyebrow);
+  line-height: var(--leading-eyebrow);
+  font-weight: 600;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.sandbox__title {
+  margin-bottom: 1rem;
+}
+
+.sandbox__sub {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--body);
+}
+
+/* ---- Card ---- */
+.sandbox-card {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  width: 100%;
+  padding: 3rem;
+  background: var(--surface-card);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-elevated);
+}
+
+.sandbox-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.sandbox-card__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-family: var(--font-ui);
+  font-size: var(--text-eyebrow);
+  line-height: var(--leading-eyebrow);
+  font-weight: 600;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--on-surface);
+}
+
+.sandbox-card__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.sandbox-card__engine {
+  font-family: var(--font-ui);
+  font-size: var(--text-eyebrow);
+  line-height: var(--leading-eyebrow);
+  font-weight: 600;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--outline);
+}
+
+/* ---- Fields ---- */
+.sandbox-card__fields {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+}
+
+.field__title,
+.field__body {
+  width: 100%;
+  padding: 0.5rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--on-surface);
+  resize: vertical;
+}
+
+.field__title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.5rem; /* 24px */
+  line-height: 2; /* 32px */
+  color: var(--primary);
+}
+
+.field__body {
+  min-height: 8.75rem; /* 140px */
+  font-family: var(--font-body);
+  font-size: var(--text-body-lg);
+  line-height: var(--leading-body-lg);
+  color: var(--on-surface);
+}
+
+.field__title::placeholder,
+.field__body::placeholder {
+  /* --placeholder is for the dark invite input; this card is white. */
+  color: var(--placeholder-on-light);
+}
+
+.field__title:focus-visible,
+.field__body:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+  border-radius: var(--radius-chip);
+}
+
+/* ---- Preview deck ---- */
+.sandbox-deck {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem;
+  background: var(--overlay-50);
+  border-radius: var(--radius-md);
+}
+
+.sandbox-deck__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.sandbox-deck__chip {
+  padding: 0.25rem 0.625rem;
+  background: var(--chip);
+  border-radius: var(--radius-chip);
+  font-family: var(--font-ui);
+  font-size: var(--text-eyebrow);
+  line-height: var(--leading-eyebrow);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.sandbox-deck__folio {
+  font-family: var(--font-ui);
+  font-size: var(--text-eyebrow);
+  line-height: var(--leading-eyebrow);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--outline);
+}
+
+.sandbox-deck__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  /* 0.875rem block padding → 46px tall, clears the SPEC §8 44px floor. */
+  padding: 0.875rem 1.25rem;
+  border: 0;
+  background: var(--primary-container);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-button);
+  font-family: var(--font-ui);
+  font-size: var(--text-button);
+  line-height: var(--leading-button);
+  font-weight: 500;
+  letter-spacing: var(--tracking-button);
+  text-transform: uppercase;
+  color: var(--surface);
+  cursor: pointer;
+  transition: background var(--duration) var(--ease);
+}
+
+.sandbox-deck__cta:hover {
+  background: var(--primary);
+}
+
+/* ---- Feedback line (always occupies space so layout never jumps) ---- */
+.sandbox-card__feedback {
+  min-height: 1.25rem;
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: var(--text-eyebrow);
+  line-height: var(--leading-eyebrow);
+  font-weight: 600;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+  .sandbox-card {
+    padding: 1.5rem;
+    gap: 1.5rem;
+  }
+
+  .sandbox__inner {
+    gap: 2.5rem;
+  }
+
+  .sandbox-deck {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sandbox-deck__cta {
+    justify-content: center;
+  }
+}

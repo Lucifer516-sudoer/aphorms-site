@@ -1,20 +1,82 @@
 <!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <meta name="theme-color" content="#F6F3ED" />
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#fbf9f5" />
 
-        <title>Aphorms</title>
-        <link rel="stylesheet" href="styles.css" />
-    </head>
-    <body>
-        <main class="landing">
-            <h1>Aphorms</h1>
+    <title>Aphorm — Every thought deserves a plate to be tasted</title>
+    <meta
+      name="description"
+      content="Aphorm is a quiet personal library for capturing spontaneous ideas, preserving philosophical musings, and cultivating reflections — without the algorithmic noise of the modern square."
+    />
+    <meta name="author" content="Lucifer516-sudoer" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-            <p class="tagline">Every thought deserves a plate to be tasted.</p>
-
-            <p class="signature">- Lucifer516-sudoer</p>
-        </main>
-    </body>
+    <!-- Fonts: Playfair Display (display/headline), Newsreader (reading), Inter (interface) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- SPEC §10: the page must stay readable without JavaScript. React mounts
+         into #root, so this block is the whole no-JS experience. Colours come
+         from tokens.css (a static <link> in the production build); if that
+         stylesheet is also unavailable the fallback below still reads. -->
+    <noscript>
+      <style>
+        .nojs {
+          max-width: 40rem;
+          margin: 0 auto;
+          padding: 4rem 1.5rem;
+          font-family: var(--font-body, Georgia, 'Times New Roman', serif);
+          color: var(--primary, #26042f);
+        }
+        .nojs h1 {
+          margin: 0 0 1.5rem;
+          font-size: clamp(2rem, 5vw, 3rem);
+          font-weight: 500;
+          line-height: 1.15;
+          letter-spacing: -0.02em;
+        }
+        .nojs h1 em {
+          font-style: italic;
+          color: var(--gold, #775a19);
+        }
+        .nojs p {
+          margin: 0 0 2rem;
+          font-size: 1.1875rem;
+          font-style: italic;
+          line-height: 1.6;
+          color: var(--body, #4d444c);
+        }
+        .nojs a {
+          display: inline-block;
+          padding: 0.875rem 1.75rem;
+          background: var(--primary-container, #3d1a45);
+          border-radius: var(--radius, 0.25rem);
+          color: var(--surface-card, #ffffff);
+          font-family: var(--font-ui, Arial, sans-serif);
+          font-size: 0.8125rem;
+          letter-spacing: 0.13em;
+          text-transform: uppercase;
+          text-decoration: none;
+        }
+      </style>
+      <div class="nojs">
+        <h1>Every <em>thought</em> deserves a <em>plate to be tasted</em>.</h1>
+        <p>
+          A quiet personal library for capturing spontaneous ideas, preserving
+          philosophical musings, and cultivating reflections — without the
+          algorithmic noise of the modern square.
+        </p>
+        <a href="#invitation">Open your personal library</a>
+      </div>
+    </noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>

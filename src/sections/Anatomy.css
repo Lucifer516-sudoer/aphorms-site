@@ -1,0 +1,341 @@
+/* Section 4 — Anatomy of a Thought Plate */
+
+.anatomy {
+  background: var(--surface-low);
+  padding-block: var(--section-pad-y);
+  overflow: hidden;
+}
+
+.anatomy__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4rem;
+}
+
+.anatomy__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 768px;
+  text-align: center;
+}
+
+.anatomy__label {
+  margin-bottom: 0.75rem;
+  font-family: var(--font-ui);
+  font-size: var(--text-eyebrow);
+  line-height: var(--leading-eyebrow);
+  font-weight: 600;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.anatomy__title {
+  margin-bottom: 1rem;
+}
+
+.anatomy__sub {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--body);
+}
+
+/* ---- Two-column grid ---- */
+.anatomy__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 3rem;
+  align-items: center;
+  width: 100%;
+}
+
+/* ---- Left: dissected plate ---- */
+.anatomy-card {
+  grid-column: 1 / span 7;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding: 3rem;
+  background: var(--surface-card);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-elevated);
+}
+
+.anatomy-card__callout {
+  border-radius: var(--radius-sm);
+}
+
+.anatomy-card__callout--head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1rem 1.5rem;
+  background: var(--overlay-40);
+}
+
+.anatomy-card__ident {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.anatomy-card__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-ui);
+  font-size: var(--text-eyebrow);
+  line-height: var(--leading-eyebrow);
+  font-weight: 600;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.anatomy-card__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.anatomy-card__name {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 1.125rem;
+  line-height: 1.625;
+  color: var(--primary);
+}
+
+.anatomy-card__state {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.25rem;
+}
+
+.anatomy-card__state-label {
+  font-family: var(--font-ui);
+  font-size: var(--text-eyebrow);
+  line-height: var(--leading-eyebrow);
+  font-weight: 600;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--outline);
+}
+
+.anatomy-card__state-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.75rem;
+  background: var(--primary-container);
+  border-radius: var(--radius-lg);
+  font-family: var(--font-ui);
+  font-size: var(--text-eyebrow);
+  line-height: var(--leading-eyebrow);
+  font-weight: 600;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--gold-pale);
+  white-space: nowrap;
+}
+
+.anatomy-card__callout--body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.93rem;
+  padding-top: 0.93rem;
+  padding-bottom: 1rem;
+}
+
+.anatomy-card__quote {
+  font-family: var(--font-numeral);
+  font-style: italic;
+  font-size: 2.125rem; /* 34px */
+  line-height: 1.375; /* 46.75px */
+  letter-spacing: -0.01em;
+  color: var(--primary);
+}
+
+.anatomy-card__prose {
+  font-family: var(--font-body);
+  font-size: var(--text-body-lg);
+  line-height: var(--leading-body-lg);
+  color: var(--body);
+}
+
+.anatomy-card__callout--foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem 1rem 1rem;
+  background: var(--overlay-50);
+  border-radius: var(--radius-md);
+}
+
+.anatomy-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.anatomy-card__seal {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-family: var(--font-ui);
+  font-size: var(--text-eyebrow);
+  line-height: var(--leading-eyebrow);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.anatomy-card__bullet {
+  color: var(--outline);
+  font-size: var(--text-eyebrow);
+}
+
+.anatomy-card__archived {
+  font-family: var(--font-ui);
+  font-size: var(--text-eyebrow);
+  line-height: var(--leading-eyebrow);
+  font-weight: 600;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--body);
+}
+
+.anatomy-card__margin {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.anatomy-card__margin-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.375rem 0.75rem;
+  background: var(--chip);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-ui);
+  font-size: var(--text-eyebrow);
+  line-height: var(--leading-eyebrow);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.anatomy-card__round {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: var(--gold-light);
+  border-radius: var(--radius-lg);
+}
+
+/* ---- Right: feature cards ---- */
+.anatomy__features {
+  grid-column: 8 / span 5;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.anatomy-feature {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 1.5rem;
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.05));
+}
+
+.anatomy-feature__head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.anatomy-feature__index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  background: var(--primary-container);
+  border-radius: var(--radius-lg);
+  font-family: var(--font-ui);
+  font-size: var(--text-eyebrow);
+  line-height: var(--leading-eyebrow);
+  font-weight: 600;
+  color: var(--gold-pale);
+}
+
+.anatomy-feature__title {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  color: var(--primary);
+}
+
+.anatomy-feature__body {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  line-height: 1.42; /* 22.75px */
+  color: var(--body);
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 1024px) {
+  .anatomy__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .anatomy-card,
+  .anatomy__features {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .anatomy__inner {
+    gap: 2.5rem;
+  }
+
+  .anatomy-card {
+    padding: 1.5rem;
+    gap: 1.25rem;
+  }
+
+  .anatomy-card__quote {
+    font-size: 1.5rem;
+    line-height: 1.4;
+  }
+
+  .anatomy-card__callout--head {
+    flex-direction: column;
+  }
+
+  .anatomy-card__state {
+    align-items: flex-start;
+  }
+}

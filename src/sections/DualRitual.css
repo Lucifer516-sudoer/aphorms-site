@@ -1,0 +1,228 @@
+/* Section 5 — The Dual Ritual (Reader & Writer) */
+
+.ritual {
+  background: var(--surface);
+  padding-block: var(--section-pad-y);
+}
+
+.ritual__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4rem;
+}
+
+.ritual__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 768px;
+  text-align: center;
+}
+
+.ritual__label {
+  margin-bottom: 0.75rem;
+  font-family: var(--font-ui);
+  font-size: var(--text-eyebrow);
+  line-height: var(--leading-eyebrow);
+  font-weight: 600;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.ritual__title {
+  margin-bottom: 1rem;
+}
+
+.ritual__sub {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--body);
+}
+
+/* ---- Two cards ---- */
+.ritual__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+  width: 100%;
+}
+
+.ritual-card {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding: 3rem; /* 48px */
+  background: var(--surface-low);
+  border-radius: var(--radius-xl);
+}
+
+.ritual-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.ritual-card__label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem; /* Figma: 12px between the card icon and its label */
+  font-family: var(--font-ui);
+  font-size: var(--text-eyebrow);
+  line-height: var(--leading-eyebrow);
+  font-weight: 600;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.ritual-card__chip {
+  padding: 0.25rem 0.625rem;
+  background: var(--tenet-chip);
+  border-radius: var(--radius-chip);
+  font-family: var(--font-ui);
+  font-size: var(--text-eyebrow);
+  line-height: var(--leading-eyebrow);
+  font-weight: 600;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* ---- Inner frame ---- */
+.ritual-frame {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: var(--surface-card);
+  border-radius: var(--radius-md);
+}
+
+.ritual-frame__eyebrow {
+  font-family: var(--font-ui);
+  font-size: var(--text-eyebrow);
+  line-height: var(--leading-eyebrow);
+  font-weight: 600;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--outline);
+}
+
+.ritual-frame__quote {
+  margin: 0;
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: var(--text-reading);
+  line-height: var(--leading-reading);
+  color: var(--on-surface);
+}
+
+.ritual-frame__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-ui);
+  font-size: var(--text-eyebrow);
+  line-height: var(--leading-eyebrow);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--outline);
+}
+
+.ritual-frame__sep {
+  color: var(--placeholder);
+}
+
+.ritual-frame__status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-family: var(--font-ui);
+  font-size: var(--text-eyebrow);
+  line-height: var(--leading-eyebrow);
+  font-weight: 600;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--on-surface);
+}
+
+.ritual-frame__steady {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--gold);
+}
+
+.ritual-frame__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.ritual-frame__prompt {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.25rem; /* 20px */
+  line-height: 1.75; /* 28px */
+  color: rgba(38, 4, 47, 0.8);
+}
+
+/* ---- Bulleted points ---- */
+.ritual__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ritual__list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--body);
+}
+
+.ritual__list li img {
+  flex-shrink: 0;
+  margin-top: 0.35rem;
+}
+
+/* SPEC §8: the dual ritual stacks across the whole tablet band (768–1023). */
+@media (max-width: 1024px) {
+  .ritual__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .ritual__inner {
+    gap: 2.5rem;
+  }
+
+  .ritual-card {
+    padding: 1.5rem;
+    gap: 1.5rem;
+  }
+
+  .ritual-frame {
+    padding: 1.25rem;
+  }
+}
