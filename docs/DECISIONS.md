@@ -3,6 +3,39 @@
 Recorded decisions for Aphorm. Newest first. See `SPEC.md` for requirements and
 `PLAN.md` for the task order.
 
+## 2026-11-24 — Hero reduced to the line alone, and the real brand mark adopted
+
+**Two changes on the owner's instruction, both deliberate deviations from the
+Figma file.**
+
+**1. The hero is now the quote and nothing else.** Removed: the proclamation
+ribbon, the subtitle, both CTAs, the tasting-plate card, the floating
+marginalia note and the bottom stamp. What remains is the H1, centred, over
+the two ambient glows. `SPEC.md` §6 and the Figma node both describe the full
+composition; this supersedes them for section 1. The `<noscript>` block in
+`index.html` keeps its subtitle and CTA — without React it is the *entire*
+page, not just the hero.
+
+**2. The line itself changed** from "Every thought *deserves* a plate to be
+tasted" to "Every thought *needs* a plate to be tasted". Applied everywhere the
+line appears: the H1, `<title>`, the `<noscript>` H1, the footer tagline and
+the README tagline. ("tsated" in the original instruction was confirmed as a
+typo.)
+
+**3. The hand-drawn insignia is gone.** `Insignia` now renders
+`public/assets/aphorm_app_icon_brand_logo.png` — the owner's real mark, a
+plum squircle carrying a gold quill-compass "A". It was moved from the
+repo-root `assets/` folder to `public/assets/` so `vite build` ships it: a
+repo-root folder is served in dev and silently404s in `dist/`. This retires
+the "header, footer and insignia are inventions" entry below — the header and
+footer still are, the insignia no longer is.
+
+**Left alone on purpose:** `Button` and its `.btn*` rules are now unused
+(hero CTAs were the only callers) but kept, since the hero is under active
+iteration; five icons (`icon-cta-open`, `icon-cta-read`, `icon-lock`,
+`icon-clock`, `icon-bookmark`) are likewise unreferenced but retained as
+assets.
+
 ## 2026-11-24 — Colour tokens adjusted for contrast
 
 **Changed** four colour values away from the Figma originals, because

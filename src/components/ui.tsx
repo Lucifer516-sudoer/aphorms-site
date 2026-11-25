@@ -135,28 +135,22 @@ export function Icon({ name, width, height, className = '' }: IconProps) {
 }
 
 /* ------------------------------------------------------------------ */
-/* Insignia — the "Aphorm Royal Insignia" mark                         */
+/* Insignia — the Aphorm brand mark                                     */
 /*                                                                     */
-/* The Figma node exports as an empty rounded box (no artwork was      */
-/* available), so this is a faithful stand-in built from the design's */
-/* own colours: a plum tile carrying a serif A in pale gold.           */
+/* Renders the real asset, public/assets/aphorm_app_icon_brand_logo.png */
+/* (RGBA squircle, transparent corners). It lives under public/ so      */
+/* `vite build` copies it — a repo-root assets/ folder would be served  */
+/* in dev and silently404 in dist/.                                    */
 /* ------------------------------------------------------------------ */
 
 export function Insignia({ size = 36, className = '' }: { size?: number; className?: string }) {
   return (
-    <span
+    <img
       className={`insignia${className ? ` ${className}` : ''}`}
-      style={{ width: size, height: size }}
-      role="img"
-      aria-label="Aphorm"
-    >
-      <svg viewBox="0 0 40 40" width={size} height={size} aria-hidden="true" focusable="false">
-        <rect width="40" height="40" rx="4" fill="#3d1a45" />
-        <path
-          d="M20 9.5 12.4 30.5h3.3l1.7-4.9h8.2l1.7 4.9h3.3L20 9.5Zm-1.5 12.4 3-8.4 3 8.4h-6Z"
-          fill="#ffdea5"
-        />
-      </svg>
-    </span>
+      src="/assets/aphorm_app_icon_brand_logo.png"
+      alt="Aphorm"
+      width={size}
+      height={size}
+    />
   )
 }

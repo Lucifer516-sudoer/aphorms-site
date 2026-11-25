@@ -11,7 +11,7 @@ export function Footer() {
           <div>
             <p className="site-footer__wordmark">Aphorm</p>
             <p className="site-footer__tagline">
-              Every thought deserves a plate to be tasted.
+              Every thought needs a plate to be tasted.
             </p>
           </div>
         </div>

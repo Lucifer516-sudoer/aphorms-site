@@ -90,14 +90,12 @@
   object-fit: contain;
 }
 
-/* ---- Insignia ---- */
+/* ---- Insignia ----
+ * The asset carries its own squircle and gold hairline, so no extra
+ * rounding or background is applied — only a subtle lift.
+ */
 .insignia {
-  display: inline-flex;
+  display: block;
   flex-shrink: 0;
   filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.05));
-}
-
-.insignia svg {
-  display: block;
-  border-radius: var(--radius-sm);
 }

@@ -16,6 +16,8 @@ Website for **Aphorm** — React + TypeScript + Vite. One landing page, no backe
 - `src/styles/global.css` — reset, body defaults, focus ring, `.skip-link`.
 - `src/data/content.ts` — all copy (tenets, pillars, anatomy features, quotes).
 - `public/img/*.svg` — 25 icons exported from Figma. Reference as `/img/<name>.svg`.
+- `public/assets/aphorm_app_icon_brand_logo.png` — the real brand mark, rendered
+  by the `Insignia` primitive as `/assets/aphorm_app_icon_brand_logo.png`.
 - `docs/SPEC.md`, `docs/PLAN.md`, `docs/DECISIONS.md` — spec, plan, decisions.
 - `DESIGN.md` — original design-system spec. **Untracked in git.**
 - `start-server.sh` — local dev-server wrapper.

@@ -146,7 +146,7 @@ Seven sections, alternating `#fbf9f5` / `#f5f3ef`, with S7 dark `#26042f`.
 
 | # | Section | Purpose |
 |---|---|---|
-| 1 | Hero & Tasting Plate Vitrine | Wordmark, proclamation ribbon, H1, subtitle, two CTAs, floating marginalia note, hero thought-plate card |
+| 1 | Hero | **The line, and only the line** — one centred H1 over the ambient glows. The ribbon, subtitle, CTAs, plate card, marginalia note and stamp described in the original Figma composition were removed on the owner's instruction (see `DECISIONS.md`); this row supersedes §6 for section 1. |
 | 2 | The Five Royal Tenets | Manifesto grid — Authenticity, Elegance, Understated Regality, Freedom, **Peace** (dark card spanning 2 cols) |
 | 3 | The Four Pillars | Bento grid — Private Thought Plate, Living Bookshelves, Distraction-Free Quill, **Public Salon** |
 | 4 | Anatomy of a Thought Plate | Three features + annotated plate specimen |

@@ -1,6 +1,6 @@
 # Aphorm
 
-> Every thought deserves a plate to be tasted.
+> Every thought needs a plate to be tasted.
 
 A landing page for **Aphorm**, a quiet personal library of thoughts. Built as a
 single responsive page from the Figma design reference, with no backend.
