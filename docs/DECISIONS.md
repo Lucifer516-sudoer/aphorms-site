@@ -3,6 +3,40 @@
 Recorded decisions for Aphorm. Newest first. See `SPEC.md` for requirements and
 `PLAN.md` for the task order.
 
+## 2026-11-25 — One scroll effect: hero exit and section arrival
+
+**Added** a single scroll effect on the owner's request for "a scrolling
+effect, that is done as soon as the user scrolls down, the first 7 seconds
+matters". It has two movements:
+
+- **Hero exit.** Over the first 60vh of scroll the line and byline lift 48px
+  and fade out, while the two ambient glows translate *downward* and so lag
+  the text — depth rather than a uniform slide. `Hero.tsx` writes
+  `--hero-progress` on `<html>` from one rAF-throttled scroll listener.
+- **Section arrival.** Each section's top edge draws a hairline left to right
+  (`background-size` 0% → 100%), then its `h2` rises 10px and fades in. Body
+  copy, cards and plates are deliberately left alone.
+
+**Why the cards stay still.** Fading each card up on a stagger is the most
+recognisable "generated page" pattern there is, and this design is built on
+restraint. A drawn rule and an arriving heading are structural — a ruled line
+in a ledger, which is this product's own vernacular. If it reads too quiet,
+adding the cards is a small change.
+
+**No dependencies.** SPEC §4.2 forbids an animation library, so this is one
+`IntersectionObserver` (`src/hooks/useReveal.ts`) and one scroll listener.
+
+**Content can never be trapped behind an animation that did not run.** The
+hidden rules are fenced twice: under `.has-js` (set on `<html>` by
+`main.tsx`, so a page with no scripting shows everything) and inside
+`@media (prefers-reduced-motion: no-preference)`, so motion-sensitive
+visitors never meet a hidden state at all. Reduced-motion also skips the
+scroll listener entirely.
+
+**SPEC amended.** §2 previously read "No animation beyond what the design
+implies. Avoid excessive motion." — that is now the opposite of what ships,
+so it was rewritten rather than left to contradict the code.
+
 ## 2026-11-24 — Hero reduced to the line alone, and the real brand mark adopted
 
 **Two changes on the owner's instruction, both deliberate deviations from the

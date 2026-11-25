@@ -27,7 +27,7 @@ function Bullets({ items }: { items: string[] }) {
 
 export function DualRitual() {
   return (
-    <section className="ritual" id="ritual" aria-labelledby="ritual-title">
+    <section className="ritual" id="ritual" aria-labelledby="ritual-title" data-reveal>
       <Container className="ritual__inner">
         <header className="ritual__head">
           <p className="ritual__label">The Dual Ritual</p>

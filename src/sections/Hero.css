@@ -95,6 +95,28 @@
   color: var(--body);
 }
 
+/* ---- Scroll exit ----
+ * Hero.tsx writes --hero-progress (0 at rest, 1 once the user has scrolled
+ * 60vh). The line lifts and dissolves while the ambient glows lag behind it,
+ * so the background reads as further away than the text. Everything is
+ * scoped to .has-js and to prefers-reduced-motion, so with either scripting
+ * off or motion unwelcome the hero is simply still. */
+@media (prefers-reduced-motion: no-preference) {
+  .has-js .hero__title,
+  .has-js .hero__signature {
+    opacity: calc(1 - var(--hero-progress));
+    transform: translateY(calc(var(--hero-progress) * -48px));
+  }
+
+  .has-js .hero__glow--plum {
+    transform: translateX(-50%) translateY(calc(var(--hero-progress) * 160px));
+  }
+
+  .has-js .hero__glow--rose {
+    transform: translateY(calc(var(--hero-progress) * 80px));
+  }
+}
+
 /* ---- Responsive ---- */
 @media (max-width: 768px) {
   .hero {

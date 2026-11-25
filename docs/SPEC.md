@@ -33,7 +33,11 @@
 - **No build-time SEO/SSG framework** (no Next.js). Client-rendered SPA.
 - **No dark mode.** The Figma file is light-only; DESIGN.md mentions a
   nocturnal palette that is not in the design. Out of scope.
-- **No animation beyond what the design implies.** Avoid excessive motion.
+- **One scroll effect, and no more.** The hero exits over the first 60vh;
+  each section then draws a hairline at its top edge and brings its heading
+  in. Cards, body copy and plates do not animate. Motion is fenced behind
+  `.has-js` and `prefers-reduced-motion: no-preference`, and no animation
+  library is used (§4.2). See `DECISIONS.md`.
 
 ## 3. Users
 

@@ -4,7 +4,7 @@ import './Tenets.css'
 
 export function Tenets() {
   return (
-    <section className="tenets" id="tenets" aria-labelledby="tenets-title">
+    <section className="tenets" id="tenets" aria-labelledby="tenets-title" data-reveal>
       <Container className="tenets__inner">
         <header className="tenets__head">
           <p className="tenets__label">

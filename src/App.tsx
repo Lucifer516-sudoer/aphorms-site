@@ -7,8 +7,11 @@ import { Sandbox } from './sections/Sandbox'
 import { Tenets } from './sections/Tenets'
 import { Anatomy } from './sections/Anatomy'
 import { DualRitual } from './sections/DualRitual'
+import { useReveal } from './hooks/useReveal'
 
 export function App() {
+  useReveal()
+
   return (
     <>
       <a className="skip-link" href="#main">

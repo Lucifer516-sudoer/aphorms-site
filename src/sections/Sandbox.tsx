@@ -37,7 +37,7 @@ export function Sandbox() {
   }
 
   return (
-    <section className="sandbox" id="sandbox" aria-labelledby="sandbox-title">
+    <section className="sandbox" id="sandbox" aria-labelledby="sandbox-title" data-reveal>
       <Container className="sandbox__inner">
         <header className="sandbox__head">
           <p className="sandbox__label">Interactive Trial</p>

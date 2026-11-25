@@ -29,6 +29,9 @@
   --placeholder: #cfc3cd;
   /* Placeholders sit on white cards, where #cfc3cd reaches only 1.70:1. */
   --placeholder-on-light: #756b74;
+  /* Section hairline that draws itself on scroll — --outline at 35%, so it
+     reads as a faint ruled line on both the light and the dark sections. */
+  --rule: rgb(117 107 116 / 35%);
 
   /* ---- Colour: gold accents ---- */
   --gold: #775a19;

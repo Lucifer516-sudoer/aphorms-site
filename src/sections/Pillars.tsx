@@ -15,7 +15,7 @@ export function Pillars() {
   const [plate, shelves, quill, salon] = PILLARS
 
   return (
-    <section className="pillars" id="pillars" aria-labelledby="pillars-title">
+    <section className="pillars" id="pillars" aria-labelledby="pillars-title" data-reveal>
       <Container className="pillars__inner">
         <header className="pillars__head">
           <div className="pillars__heading">

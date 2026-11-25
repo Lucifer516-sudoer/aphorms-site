@@ -12,6 +12,9 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
+  /* Hero.tsx overwrites this inline while the user scrolls; declared here so
+     the value is always defined and inherits down to the hero. */
+  --hero-progress: 0;
 }
 
 body {
@@ -129,6 +132,42 @@ a {
 .skip-link:focus-visible {
   transform: translate(-50%, 0);
   outline-offset: -3px;
+}
+
+/* ---- Scroll reveal ----
+ * Sections opt in with a data-reveal attribute; useReveal adds .is-in the
+ * first time one enters the viewport. The section's top hairline draws
+ * itself left to right and its heading arrives a beat later. Body copy,
+ * cards and plates are deliberately left alone — they are simply there.
+ *
+ * Both rules are fenced twice: .has-js (set by main.tsx) so a page with no
+ * scripting shows everything, and prefers-reduced-motion: no-preference so
+ * motion-sensitive visitors never meet a hidden state to begin with. */
+@media (prefers-reduced-motion: no-preference) {
+  .has-js [data-reveal] {
+    background-image: linear-gradient(to right, var(--rule), var(--rule));
+    background-repeat: no-repeat;
+    background-position: top left;
+    background-size: 0% 1px;
+    transition: background-size 600ms var(--ease);
+  }
+
+  .has-js [data-reveal].is-in {
+    background-size: 100% 1px;
+  }
+
+  .has-js [data-reveal] h2 {
+    opacity: 0;
+    transform: translateY(10px);
+    transition:
+      opacity 500ms var(--ease) 120ms,
+      transform 500ms var(--ease) 120ms;
+  }
+
+  .has-js [data-reveal].is-in h2 {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* ---- Reduced motion ---- */

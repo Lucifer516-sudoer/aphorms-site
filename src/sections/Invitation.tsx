@@ -37,7 +37,7 @@ export function Invitation() {
   }
 
   return (
-    <section className="invite" id="invitation" aria-labelledby="invite-title">
+    <section className="invite" id="invitation" aria-labelledby="invite-title" data-reveal>
       <span className="invite__halo" aria-hidden="true" />
 
       <Container className="invite__inner">

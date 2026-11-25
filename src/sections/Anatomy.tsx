@@ -4,7 +4,7 @@ import './Anatomy.css'
 
 export function Anatomy() {
   return (
-    <section className="anatomy" id="anatomy" aria-labelledby="anatomy-title">
+    <section className="anatomy" id="anatomy" aria-labelledby="anatomy-title" data-reveal>
       <Container className="anatomy__inner">
         <header className="anatomy__head">
           <p className="anatomy__label">Product Dissection</p>
