@@ -51,12 +51,28 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px; /* SPEC §8 touch-target floor */
+  /* Same padding as the header nav, for the same reason: with no padding
+   * the content box collapses onto the 44px touch target and the drawn
+   * rule lands 16px below a 10px word instead of 7px. */
+  padding-block: 0.5rem;
   color: var(--body);
   text-decoration: none;
+  /* Same drawn underline as the header nav — this one previously snapped
+   * to gold with no transition at all. */
+  background-image: linear-gradient(var(--gold-light), var(--gold-light));
+  background-repeat: no-repeat;
+  background-origin: content-box;
+  background-position: 0 100%;
+  background-size: 0 1px;
+  transition:
+    color var(--duration) var(--ease),
+    background-size var(--duration) var(--ease);
 }
 
-.site-footer__nav a:hover {
+.site-footer__nav a:hover,
+.site-footer__nav a:focus-visible {
   color: var(--gold);
+  background-size: 100% 1px;
 }
 
 .site-footer__signoff {

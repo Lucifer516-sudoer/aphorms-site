@@ -33,8 +33,9 @@
 - **No build-time SEO/SSG framework** (no Next.js). Client-rendered SPA.
 - **No dark mode.** The Figma file is light-only; DESIGN.md mentions a
   nocturnal palette that is not in the design. Out of scope.
-- **One scroll effect, and one entrance — and no more.** Motion exists in
-  exactly two places.
+- **One scroll effect, and one entrance — and no more.** Autonomous motion
+  exists in exactly two places. The page's response to input is a third
+  kind of movement, but it only ever moves because the visitor moved first.
 
   1. **On load, the hero arrives.** The two ambient glows bloom; the
      headline rises and fades in on two beats, one line after the other;
@@ -45,6 +46,11 @@
      instead of going dead.
   2. **On scroll, the hero exits** over the first 60vh; each section then
      draws a hairline at its top edge and brings its heading in.
+  3. **On interaction, the page answers.** Header and footer links draw
+     their gold underline left to right; both CTAs step up 1px on hover and
+     press to 0.985 on click; the header mark lifts. Keyboard focus draws
+     the same underline as the pointer. This is feedback, never ambient —
+     it cannot run unattended.
 
   Cards, body copy and plates do not animate. Motion is fenced behind
   `.has-js` and `prefers-reduced-motion: no-preference`, and no animation
@@ -182,8 +188,9 @@ Aphorm."; Figma says "OPEN YOUR PERSONAL LIBRARY" / "READ THE PHILOSOPHY"),
 | "AFFIX SEAL & TASTE" | Local feedback only — confirms inscription, increments the draft plate number. **No network, no storage claim.** |
 | "OPEN YOUR PERSONAL LIBRARY" / "READ THE PHILOSOPHY" / "AFFIX SEAL" | In-page anchors (hero → pillars, hero → manifesto, S7 → top). No auth exists, so they must not dead-end or fake a signup. |
 | Email field (S7) | Client-side format validation with an inline, accessible error message. On submit, show an understated confirmation. **Must not imply a real account was created.** |
-| Focus states | Visible, keyboard-reachable on every interactive element. |
+| Focus states | Visible, keyboard-reachable on every interactive element. Keyboard focus draws the same gold underline as the pointer. |
 | Nav / skip link | Keyboard-friendly; semantic landmarks. |
+| Hover / press | Header and footer links draw a gold underline left→right (via `background-size`, `background-origin: content-box`, so it sits under the word rather than at the bottom of the 44px target). Both CTAs step up 1px on hover and press to `scale(0.985)` on `:active`. The header mark lifts to 1.08. All transitions collapse under reduced motion rather than being removed. |
 
 ## 8. Responsive behaviour
 

@@ -205,11 +205,22 @@
   text-transform: uppercase;
   color: var(--surface);
   cursor: pointer;
-  transition: background var(--duration) var(--ease);
+  transition:
+    background var(--duration) var(--ease),
+    transform var(--duration) var(--ease),
+    box-shadow var(--duration) var(--ease);
 }
 
 .sandbox-deck__cta:hover {
   background: var(--primary);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-button);
+}
+
+.sandbox-deck__cta:active {
+  background: var(--primary-container);
+  transform: translateY(0) scale(0.985);
+  box-shadow: none;
 }
 
 /* ---- Feedback line (always occupies space so layout never jumps) ---- */

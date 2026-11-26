@@ -3,6 +3,53 @@
 Recorded decisions for Aphorm. Newest first. See `SPEC.md` for requirements and
 `PLAN.md` for the task order.
 
+## 2026-11-26 — The hover layer
+
+**Added** the pointer-and-keyboard feedback pass, green-lit after the hero
+entrance landed.
+
+**What shipped.**
+
+- Header and footer links now **draw** their gold underline left to right.
+  The header previously *appeared* a border; the footer *snapped* to gold
+  with no transition at all.
+- Both CTAs **step** up 1px on hover and **press** to `scale(0.985)` on
+  `:active`.
+- The header brand is an `<a>` that answered nothing at all; the mark now
+  lifts to 1.08.
+
+**The technique.** `background-size` + `background-origin: content-box`,
+rather than a border or a `::after`. Three reasons: it is the same
+drawn-rule gesture as the hero's gold rule and each section's hairline, so
+the page keeps speaking one vernacular; `content-box` drops the rule *under
+the word* instead of at the bottom of the 44px touch target; and it needs
+no `position: relative` on the anchor.
+
+**Measured rather than eyeballed.** The first pass left the footer rule
+**16px** below a 10px-tall word while the header's was 7px — the footer
+links had no padding at all, so their content box collapsed onto the full
+44px target. Added `padding-block: 0.5rem` to match the header: gap now
+8px, and both targets still measure 44px.
+
+**Deliberately not done: cards do not lift.** The tenets, pillars and
+ritual cards are `<article>` elements, not links. A lift would advertise an
+affordance that does not exist — the design skill's "linked card lifts 2px"
+rule applies only to cards that navigate.
+
+**Deliberately not done: `.btn` is still unused.** No `<Button>` appears
+anywhere in `src/`; the hero CTAs were its only callers and were removed
+with the hero. Left in place per the earlier decision to keep it while the
+hero is under iteration.
+
+**Verification:** `typecheck` + `lint` + `build` green (40 modules, CSS
+35.09 → **36.21 kB**) and Playwright **19/19** via
+`/tmp/opencode/verify_hover.py` — underline parked at rest and drawn on
+hover *and* on keyboard focus, 44px targets surviving the border removal,
+footer transitioning at 0.2s, both CTAs stepping and pressing, brand
+lifting, zero console errors, reduced motion still showing the underline
+with its travel collapsed to 0.01ms, no overflow at 1440/390. The hero
+suite still reports **35/35**.
+
 ## 2026-11-26 — The opening frame: an entrance, and a display-sized line
 
 **Owner's complaint, verbatim:** *"BRO, I STILL FEEL THAT THE LANDING PAGE IS

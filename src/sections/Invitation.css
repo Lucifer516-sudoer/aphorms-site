@@ -116,11 +116,22 @@
   text-transform: uppercase;
   color: var(--surface-card);
   cursor: pointer;
-  transition: filter var(--duration) var(--ease);
+  transition:
+    filter var(--duration) var(--ease),
+    transform var(--duration) var(--ease),
+    box-shadow var(--duration) var(--ease);
 }
 
+/* Steps up on hover, presses down on click. The dark ground has no
+ * shadow to cast, so the lift carries it on its own. */
 .invite__cta:hover {
   filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.invite__cta:active {
+  filter: brightness(0.97);
+  transform: translateY(0) scale(0.985);
 }
 
 .invite__status {
