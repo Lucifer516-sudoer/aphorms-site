@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Aphorm mark — "The Ruled A". Gold variant, for the dark
+       Grand Invitation (#26042f). Geometry is identical to
+       aphorm-mark.svg; only the stroke colour differs. -->
+  <g fill="none" stroke="#ffdea5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M11 55 32 9 53 55" stroke-width="7" />
+    <path d="M9 35h46" stroke-width="5" />
+  </g>
+</svg>

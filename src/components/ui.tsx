@@ -135,19 +135,26 @@ export function Icon({ name, width, height, className = '' }: IconProps) {
 }
 
 /* ------------------------------------------------------------------ */
-/* Insignia — the Aphorm brand mark                                     */
+/* Insignia — the Aphorm brand mark, "The Ruled A"                     */
 /*                                                                     */
-/* Renders the real asset, public/assets/aphorm_app_icon_brand_logo.png */
-/* (RGBA squircle, transparent corners). It lives under public/ so      */
-/* `vite build` copies it — a repo-root assets/ folder would be served  */
-/* in dev and silently404 in dist/.                                    */
+/* A flat lettermark with no container of its own, so it needs no       */
+/* background or rounding. Two files because it must invert on the      */
+/* dark Grand Invitation: `variant="gold"` is for dark backgrounds.     */
 /* ------------------------------------------------------------------ */
 
-export function Insignia({ size = 36, className = '' }: { size?: number; className?: string }) {
+export function Insignia({
+  size = 36,
+  variant = 'plum',
+  className = '',
+}: {
+  size?: number
+  variant?: 'plum' | 'gold'
+  className?: string
+}) {
   return (
     <img
       className={`insignia${className ? ` ${className}` : ''}`}
-      src="/assets/aphorm_app_icon_brand_logo.png"
+      src={variant === 'gold' ? '/assets/aphorm-mark-gold.svg' : '/assets/aphorm-mark.svg'}
       alt="Aphorm"
       width={size}
       height={size}

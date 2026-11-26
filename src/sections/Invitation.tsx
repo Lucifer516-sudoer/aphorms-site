@@ -42,7 +42,7 @@ export function Invitation() {
 
       <Container className="invite__inner">
         <span className="invite__emblem" aria-hidden="true">
-          <Insignia size={40} />
+          <Insignia size={40} variant="gold" />
         </span>
 
         <h2 className="invite__title" id="invite-title">

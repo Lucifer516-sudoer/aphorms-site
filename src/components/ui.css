@@ -91,11 +91,11 @@
 }
 
 /* ---- Insignia ----
- * The asset carries its own squircle and gold hairline, so no extra
- * rounding or background is applied — only a subtle lift.
+ * "The Ruled A" is a flat lettermark with no container, so no rounding,
+ * background or drop shadow is applied. Colour comes from which SVG
+ * file the component picks, not from CSS.
  */
 .insignia {
   display: block;
   flex-shrink: 0;
-  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.05));
 }

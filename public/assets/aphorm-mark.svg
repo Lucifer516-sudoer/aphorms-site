@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Aphorm mark — "The Ruled A". Plum variant, for light backgrounds.
+       Strokes are 7 and 5 units on a 64 grid so they survive at 16px.
+       The crossbar runs past both legs: a ledger rule, not a strike. -->
+  <g fill="none" stroke="#26042f" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M11 55 32 9 53 55" stroke-width="7" />
+    <path d="M9 35h46" stroke-width="5" />
+  </g>
+</svg>

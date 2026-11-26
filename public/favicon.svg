@@ -1,7 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Aphorm">
-  <rect width="32" height="32" rx="6" fill="#3d1a45" />
-  <g fill="none" stroke="#ffdea5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M8 25 16 7 24 25" />
-    <path d="M11.5 19h9" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Aphorm mark — "The Ruled A", plum on transparent.
+       Kept separate from aphorm-mark.svg so the favicon can change
+       without touching the component asset. -->
+  <g fill="none" stroke="#26042f" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M11 55 32 9 53 55" stroke-width="7" />
+    <path d="M9 35h46" stroke-width="5" />
   </g>
 </svg>

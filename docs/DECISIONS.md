@@ -3,6 +3,39 @@
 Recorded decisions for Aphorm. Newest first. See `SPEC.md` for requirements and
 `PLAN.md` for the task order.
 
+## 2026-11-26 — The logo: "The Ruled A"
+
+**Replaced** the app-icon PNG with a purpose-built lettermark, using the
+`svg-logo-designer` skill (installed project-locally at
+`.agents/skills/svg-logo-designer/`) after the owner rejected the earlier
+A/B/C options with *"Designing a logo is a tedious process … use this skill,
+to design the logo that suits the projects look."*
+
+Three concepts were drawn and shown on a contact sheet at 96/48/32/24/16 px
+on both backgrounds: **The Ruled A**, **Affix Seal** (circular plum disc with
+a gold ring) and **The Plate** (the old squircle stripped down). The owner
+chose **The Ruled A**.
+
+**What it is:** an A whose crossbar runs *past* both legs — a ledger rule the
+letter stands on rather than a strike through it, echoing the hairline that
+draws itself at each section edge. Strokes are 7 and 5 units on a 64-unit
+grid, so they hold at 16px; no star, no arcs, no pen-nib slit, no hairline
+border, no gradient, no shadow.
+
+**What it fixes.** The old mark was a finished app icon used as a logo: its
+two near-parallel arcs merged below40px so the crossbar vanished, the star
+filled the counter so the A stopped reading as an A, and three effects
+(gradient, shadow, border) fought on a 30px element.
+
+**Two files, because there is no container to carry the colour.**
+`aphorm-mark.svg` (plum `#26042f`) for parchment, `aphorm-mark-gold.svg`
+(`#ffdea5`) for the dark Grand Invitation — the `Insignia` primitive picks
+between them with a `variant` prop. `favicon.svg` is the same mark.
+
+**Deliberately kept:** `aphorm_app_icon_brand_logo.png` is now unreferenced
+but stays in `public/assets/` as the original artwork. Say the word to
+delete it.
+
 ## 2026-11-25 — One scroll effect: hero exit and section arrival
 
 **Added** a single scroll effect on the owner's request for "a scrolling
