@@ -3,6 +3,84 @@
 Recorded decisions for Aphorm. Newest first. See `SPEC.md` for requirements and
 `PLAN.md` for the task order.
 
+## 2026-11-26 — The opening frame: an entrance, and a display-sized line
+
+**Owner's complaint, verbatim:** *"BRO, I STILL FEEL THAT THE LANDING PAGE IS
+NOT EVVEN NEAR ELEGANCE, AND DOESNT HAVE ANY KIND OF SLEEK ANIMATIONS TO
+ATTRACT THE CUSTOMERS, WITHIN THAT FIRST 7 SECOND."*
+
+**Measured before guessing.** Playwright sampled the first screen at 1s
+intervals with no scrolling: t=1s changed 422,317 pixels (React mounting),
+then **t=2s through t=6s changed zero**. `getComputedStyle` over
+`.hero, .hero *` returned an empty set for both `animationName !== 'none'`
+and `transitionDuration !== '0s'` — there was no motion anywhere in the hero,
+because the only motion on the site was scroll-triggered. A visitor who does
+not scroll got a frozen frame, indefinitely.
+
+**The composition was also wrong, and the cause was the earlier reduction.**
+The hero had been cut to the line alone, but **the line was never rescaled**:
+it was still the Figma H1 at 48px, sized for a composition that also held a
+plate card, a ribbon and two CTAs. Alone at 48px in a 1440 viewport it read
+as body text that had got lost — a thin strip through the middle third with
+365px of dead space below it.
+
+**What shipped.**
+
+- *Entrance (~2.2s, then it settles):* glows bloom (scale 0.94→1 + fade,
+  1.4s); the headline rises 24px and fades over 0.9s **on two beats**, one
+  line after the other, because the h1 is now two explicit block spans; the
+  byline follows; at 1.15s a gold rule **draws left to right** under
+  *plate to be tasted*. Then the glows drift on a ~30s alternate loop and ten
+  fixed motes turn in the light, so the frame keeps breathing instead of
+  going dead again the moment the entrance finishes.
+- *Composition:* `--text-h1` `clamp(2rem, 5vw, 3rem)` →
+  `clamp(2.5rem, 5.5vw, 4.5rem)` (40→72px); the accent's faint 2px
+  `text-decoration` replaced with a gradient rule that can actually be
+  drawn; glow stops lifted (plum `.1→.16` and `.15→.22`, rose `.1→.15`).
+
+**The constraint that would have silently broken the scroll exit.** The exit
+already writes `opacity` and `transform` on `.hero__title`,
+`.hero__signature` and both glows, and a CSS `animation` with fill-mode
+**outranks normal declarations**. Animating those same properties on those
+same elements would have killed the exit with no error and no visual
+warning. Resolved by keeping the two layers on separate elements or separate
+properties:
+
+- the entrance animates **inner wrappers** (`.hero__line` ×2,
+  `.hero__signature-inner`) while the exit keeps the **outer** elements;
+- for the glows, the entrance uses the **independent** `scale` / `opacity` /
+  `translate` properties, which compose with `transform` rather than
+  competing with it — so the bloom, the drift and the scroll all coexist.
+
+`docs/SPEC.md` §2 previously read *"One scroll effect, and no more"* — that
+line no longer described what ships, so it was rewritten rather than left to
+contradict the code, and §5.2's H1 row was updated to the new clamp.
+
+**Deliberately unchanged:** the hero stays the line alone. No CTAs, cards or
+ribbon came back — this was a repair of the frame, not a rebuild of the
+composition. `SPEC.md` §6 and the Figma node still describe the fuller
+original for section 1.
+
+**One bug found while verifying, not in the site but in the toolchain.**
+Every entrance animation using `var(--ease-out)` silently failed in dev: the
+token was in `src/styles/tokens.css` and in the production build, but Vite's
+transform cache was serving a stale copy to the browser, so `--ease-out`
+resolved to an empty string and the whole `animation` shorthand became
+invalid-at-computed-value-time (`animation-name: none`, `duration: 0s`) —
+while `animation-delay`, set by a separate longhand rule, still reported
+correctly. Symptom was misleading: the motes, which do not use `--ease-out`,
+animated fine. `touch src/styles/tokens.css` invalidated the cache.
+
+**Verification:** `typecheck` + `lint` + `build` green (40 modules, CSS
+33.48 → **35.09 kB**) and Playwright **35/35** via
+`/tmp/opencode/verify_hero.py`. The frame now moves **571,850 pixels**
+between mount and mid-arrival. Also asserts: two lines on different beats,
+the rule drawn by a named animation, 10 motes, and — the regression this
+whole design exists to prevent — after scrolling to 60vh the *outer* title
+is at opacity 0 while the *inner* line is still at 1. Reduced-motion shows a
+static, fully visible hero with `--hero-progress` never set. No console
+errors. Zero horizontal overflow at 1440/1024/768/390.
+
 ## 2026-11-26 — The logo: "The Ruled A"
 
 **Replaced** the app-icon PNG with a purpose-built lettermark, using the

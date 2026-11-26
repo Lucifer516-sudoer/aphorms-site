@@ -33,9 +33,20 @@
 - **No build-time SEO/SSG framework** (no Next.js). Client-rendered SPA.
 - **No dark mode.** The Figma file is light-only; DESIGN.md mentions a
   nocturnal palette that is not in the design. Out of scope.
-- **One scroll effect, and no more.** The hero exits over the first 60vh;
-  each section then draws a hairline at its top edge and brings its heading
-  in. Cards, body copy and plates do not animate. Motion is fenced behind
+- **One scroll effect, and one entrance — and no more.** Motion exists in
+  exactly two places.
+
+  1. **On load, the hero arrives.** The two ambient glows bloom; the
+     headline rises and fades in on two beats, one line after the other;
+     the byline follows; then a gold rule draws itself left to right under
+     *plate to be tasted* — the same gesture as the section hairline, so the
+     page speaks one vernacular. After it settles the glows drift slowly and
+     ten motes turn in the light, so the opening frame keeps breathing
+     instead of going dead.
+  2. **On scroll, the hero exits** over the first 60vh; each section then
+     draws a hairline at its top edge and brings its heading in.
+
+  Cards, body copy and plates do not animate. Motion is fenced behind
   `.has-js` and `prefers-reduced-motion: no-preference`, and no animation
   library is used (§4.2). See `DECISIONS.md`.
 
@@ -126,7 +137,7 @@ YAML frontmatter. **The DESIGN.md prose section is stale and must be ignored.**
 | Button label | Inter Medium | 13 / 18 / `1.3px`, uppercase |
 | Body | Newsreader | 16 / 26 |
 | Body large | Newsreader | 19 / 30.88 |
-| H1 | Playfair Display | 48 / 53.76 / `-1.2px` |
+| H1 | Playfair Display | `clamp(40 → 72px)` / 1.12 / `-0.025em` |
 | H2 | Playfair Display Medium | 32 / 40 / `-0.8px` |
 | H2 (S7) | Playfair Display | 48 / 56 |
 | H3 | Playfair Display Medium | 24 / 32 |

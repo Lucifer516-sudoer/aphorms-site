@@ -1,29 +1,38 @@
-/* Section 1 — Hero
- *
- * Deliberately reduced to the line alone. Everything else the Figma hero
- * carried (proclamation ribbon, subtitle, CTAs, tasting-plate card,
- * marginalia note, bottom stamp) was removed on the owner's instruction —
- * see docs/DECISIONS.md. Only the ambient glows remain, as background. */
+/* ------------------------------------------------------------------ */
+/* Section 1 — Hero                                                    */
+/*                                                                     */
+/* Two layers of motion live here and they must never touch:           */
+/*   1. ARRIVAL  — plays once on load. Animates the inner wrappers     */
+/*      (.hero__line, .hero__signature-inner) plus the glow's          */
+/*      independent scale/opacity/translate properties.                */
+/*   2. EXIT     — tracks scroll via --hero-progress. Animates the     */
+/*      OUTER elements' opacity and transform.                         */
+/* A CSS animation with fill-mode beats a normal declaration, so if    */
+/* both layers animated the same property on the same element the      */
+/* arrival would silently kill the exit. They are kept on separate      */
+/* elements, or on separate independent properties, for exactly this   */
+/* reason.                                                             */
+/* ------------------------------------------------------------------ */
 
 .hero {
   position: relative;
-  overflow: hidden; /* matches Figma overflow-clip on the section */
+  overflow: hidden;
   background: var(--surface);
-  /* Fills everything below the header so the Tenets section starts below the
-     fold rather than crowding the line. 5.75rem = the header's 1.5rem
-     padding top and bottom + its 44px nav row. svh tracks the visible
-     viewport on mobile, where vh does not. */
   display: grid;
   grid-template-columns: 1fr;
   align-content: center;
   min-height: calc(100vh - 5.75rem);
   min-height: calc(100svh - 5.75rem);
-  /* Bounded padding so the line still reads as a hero on a short viewport:
-     clamp keeps it proportional. */
   padding-block: clamp(6rem, 18vh, 11rem);
 }
 
-/* ---- Ambient glows (decorative) ---- */
+/* ---- Ambient glows ----
+ * The box carries position and the scroll-exit transform. Colour, blur
+ * and the arrival's bloom/drift live here too, but on the independent
+ * scale / opacity / translate properties so they compose with — never
+ * compete with — that transform.
+ */
+
 .hero__glow {
   position: absolute;
   border-radius: 50%;
@@ -38,8 +47,8 @@
   transform: translateX(-50%);
   background: linear-gradient(
     180deg,
-    rgba(61, 26, 69, 0.1) 0%,
-    rgba(254, 212, 136, 0.15) 50%,
+    rgba(61, 26, 69, 0.16) 0%,
+    rgba(254, 212, 136, 0.22) 50%,
     rgba(254, 212, 136, 0) 100%
   );
   filter: blur(64px);
@@ -50,8 +59,32 @@
   height: 420px;
   top: 140px;
   right: -192px;
-  background: rgba(89, 0, 23, 0.1);
+  background: rgba(89, 0, 23, 0.15);
   filter: blur(40px);
+}
+
+/* ---- Motes ----
+ * Dust turning in the light. Decorative only, so aria-hidden in the
+ * markup; fixed positions so the field is identical on every reload.
+ */
+
+.hero__motes {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero__mote {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(254, 212, 136, 0.95) 0%,
+    rgba(254, 212, 136, 0) 70%
+  );
+  opacity: 0.5;
 }
 
 .hero__inner {
@@ -61,11 +94,19 @@
 }
 
 /* ---- The line ---- */
+
 .hero__title {
-  max-width: 896px;
+  max-width: 940px;
   margin: 0 auto;
   text-align: center;
   font-weight: 400;
+}
+
+/* Each line is its own block so the arrival can be staggered and the
+ * break is composed rather than accidental. It still wraps on its own
+ * below desktop, so nothing overflows at 390px. */
+.hero__line {
+  display: block;
 }
 
 .hero__title em {
@@ -73,18 +114,25 @@
   font-weight: 400;
 }
 
+/* The gold rule under "plate to be tasted".
+ * A gradient background rather than text-decoration, because a
+ * background can be drawn left to right — the same gesture as the
+ * hairline at each section edge, so the page speaks one vernacular. */
+
 .hero__title-accent {
+  --rule-thickness: 3px;
   color: var(--gold);
-  text-decoration: underline;
-  text-decoration-color: var(--gold-light);
-  text-decoration-thickness: 2px;
-  text-underline-offset: from-font;
-  text-decoration-skip-ink: none;
+  background-image: linear-gradient(to right, var(--gold-light), var(--gold));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% var(--rule-thickness);
+  padding-bottom: 0.08em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
-/* ---- Byline ---- */
 .hero__signature {
-  max-width: 896px;
+  max-width: 940px;
   margin-inline: auto;
   margin-top: clamp(1.25rem, 3vh, 2rem);
   font-family: var(--font-body);
@@ -95,13 +143,60 @@
   color: var(--body);
 }
 
-/* ---- Scroll exit ----
- * Hero.tsx writes --hero-progress (0 at rest, 1 once the user has scrolled
- * 60vh). The line lifts and dissolves while the ambient glows lag behind it,
- * so the background reads as further away than the text. Everything is
- * scoped to .has-js and to prefers-reduced-motion, so with either scripting
- * off or motion unwelcome the hero is simply still. */
+/* The inner wrapper exists so the arrival has its own element to
+ * animate while the outer one keeps tracking the scroll. */
+.hero__signature-inner {
+  display: block;
+}
+
+/* ------------------------------------------------------------------ */
+/* Arrival + exit — both fenced twice: only when scripting is on, and  */
+/* only when the visitor has not asked for reduced motion. A page with */
+/* no JS, or a visitor who opted out, sees the line immediately.       */
+/* ------------------------------------------------------------------ */
+
 @media (prefers-reduced-motion: no-preference) {
+  /* -- ARRIVAL -- */
+
+  .has-js .hero__glow--plum {
+    animation:
+      hero-bloom 1.4s var(--ease-out) both,
+      hero-drift-plum 34s ease-in-out 1.6s infinite alternate;
+  }
+
+  .has-js .hero__glow--rose {
+    animation:
+      hero-bloom 1.4s var(--ease-out) 0.18s both,
+      hero-drift-rose 28s ease-in-out 1.8s infinite alternate;
+  }
+
+  .has-js .hero__line {
+    animation: hero-rise 0.9s var(--ease-out) both;
+  }
+
+  .has-js .hero__line--first {
+    animation-delay: 0.15s;
+  }
+
+  .has-js .hero__line--second {
+    animation-delay: 0.35s;
+  }
+
+  .has-js .hero__signature-inner {
+    animation: hero-rise 0.7s var(--ease-out) 0.75s both;
+  }
+
+  .has-js .hero__title-accent {
+    animation: hero-rule 0.8s var(--ease-out) 1.15s both;
+  }
+
+  .has-js .hero__mote {
+    animation: hero-mote var(--mote-duration) ease-in-out var(--mote-delay)
+      infinite alternate;
+  }
+
+  /* -- EXIT (unchanged behaviour) -- */
+
   .has-js .hero__title,
   .has-js .hero__signature {
     opacity: calc(1 - var(--hero-progress));
@@ -117,7 +212,68 @@
   }
 }
 
-/* ---- Responsive ---- */
+/* Bloom uses the independent scale/opacity properties so it composes
+ * with the glow's scroll transform instead of overriding it. */
+@keyframes hero-bloom {
+  from {
+    opacity: 0;
+    scale: 0.94;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes hero-drift-plum {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 26px 36px;
+  }
+}
+
+@keyframes hero-drift-rose {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: -22px 28px;
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hero-rule {
+  from {
+    background-size: 0% var(--rule-thickness);
+  }
+  to {
+    background-size: 100% var(--rule-thickness);
+  }
+}
+
+@keyframes hero-mote {
+  from {
+    opacity: 0.18;
+    translate: 0 0;
+  }
+  to {
+    opacity: 0.7;
+    translate: calc(var(--mote-drift) * -0.5) var(--mote-drift);
+  }
+}
+
 @media (max-width: 768px) {
   .hero {
     padding-block: 4.5rem 5.5rem;
@@ -125,5 +281,10 @@
 
   .hero__glow--rose {
     display: none;
+  }
+
+  /* The rule is proportionate to the type, so it thins with it. */
+  .hero__title-accent {
+    --rule-thickness: 2px;
   }
 }

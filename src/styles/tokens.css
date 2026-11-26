@@ -73,9 +73,12 @@
   --text-body-lg: 1.1875rem; /* 19px */
   --leading-body-lg: 1.93rem; /* 30.88px */
 
-  --text-h1: clamp(2rem, 5vw, 3rem); /* up to 48px */
+  /* Enlarged from the Figma 48px when the hero was reduced to the line
+   * alone: 48px was sized for a composition that also held a plate card,
+   * a ribbon and two CTAs. Alone, it read as body text that got lost. */
+  --text-h1: clamp(2.5rem, 5.5vw, 4.5rem); /* 40 → 72px */
   --leading-h1: 1.12;
-  --tracking-h1: -0.025em; /* -1.2px @48 */
+  --tracking-h1: -0.025em; /* -1.2px @48, -1.8px @72 */
 
   --text-h2: clamp(1.625rem, 3vw, 2rem); /* up to 32px */
   --leading-h2: 1.25;
@@ -126,6 +129,8 @@
 
   /* ---- Motion (restrained by design) ---- */
   --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  /* Arrivals and exits: fast out of the gate, long settle. */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --duration: 200ms;
 
   color-scheme: light;
