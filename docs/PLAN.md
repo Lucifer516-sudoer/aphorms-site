@@ -141,3 +141,44 @@ Recorded so the checkboxes above stay honest.
   anticipate: `--outline` `#7e747d` → `#756b74`, and a separate
   `--placeholder-on-light` `#756b74` (the Figma `#cfc3cd` was 1.70:1 on white).
   See `docs/DECISIONS.md`.
+
+## Phase 9 — Polish & Ship (bounded pass, no redesign)
+
+Scope: verify + ship the existing landing page to Cloudflare Pages on
+`aphorms.casa`. No new sections, no rewritten copy, no new dependencies, no
+backend, no dark mode. See `docs/SPEC-POLISH.md` for goals and acceptance
+criteria.
+
+- [ ] **9.1** Re-verify production hygiene: `npm run typecheck`, `npm run lint`,
+      `npm run build` all exit 0 with no errors.
+      Test: run all three; assert zero errors and `dist/` produced.
+- [ ] **9.2** Responsive / overflow audit at 1440, 1024, 768, 390, 320 px.
+      Test: `body { overflow-x: hidden }` present; media queries at 768px
+      cover every section; no `width`/`min-width` that can exceed the viewport
+      at 320px; manual browser check at each width for horizontal scrollbar.
+- [ ] **9.3** Accessibility audit.
+      Test: every `<input>`/`<textarea>` has a programmatic label (visible or
+      `.visually-hidden` + `htmlFor`/`id`); status messages use `role="status"`
+      + `aria-live="polite"`; `:focus-visible` styles exist on all interactive
+      elements; semantic landmarks (`header`, `main`, `section`, `footer`);
+      exactly one `<h1>`; heading levels not skipped (`h1` → `h2`, no `h3`
+      directly under `h1`).
+- [ ] **9.4** No `figma.com/api` runtime requests; all assets local.
+      Test: `grep -rn "figma.com/api" src public index.html` returns nothing;
+      icons referenced as `/img/<name>.svg`, mark as `/assets/aphorm-mark*.svg`.
+- [ ] **9.5** Deploy documentation present.
+      Test: `README.md` documents Cloudflare Pages build command
+      `npm run build`, output directory `dist`, and `AGENTS.md` documents
+      `npm install` / `npm run dev` / `npm run build`.
+- [ ] **9.6** Commit all changes on `main` and push to GitHub.
+      Test: `git status` clean after commit; `git push origin main` succeeds.
+
+## Divergences from Phase 9
+
+- **9.2** No Playwright installed in this environment, so breakpoint
+  verification is CSS-level inspection plus a manual browser check at each
+  width, not an automated screenshot diff.
+- **DESIGN.md** and `IDEA.md` are left **untracked** per the existing
+  `DECISIONS.md` / `AGENTS.md` record (`DESIGN.md` is deliberately not
+  committed; `IDEA.md` is the user's idea doc, kept beside the repo but not
+  part of the shipped site).
