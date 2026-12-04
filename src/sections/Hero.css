@@ -149,41 +149,121 @@
   display: block;
 }
 
-/* ------------------------------------------------------------------ */
-/* Arrival + exit — both fenced twice: only when scripting is on, and  */
-/* only when the visitor has not asked for reduced motion. A page with */
-/* no JS, or a visitor who opted out, sees the line immediately.       */
-/* ------------------------------------------------------------------ */
+/* ==================================================================
+ * ARRIVAL — the hero enters on load.
+ *
+ * The glows do not fade in, they **part**: the dark half rises, the warm
+ * half falls, so the opening reads as light opening behind the line rather
+ * than as a layer becoming visible. The headline rises in from below, the
+ * byline follows, and at 1.15s the gold rule draws itself left to right
+ * under *plate to be tasted* — the same gesture as each section's hairline,
+ * so the page speaks one vernacular. Then the glows drift on a ~30s
+ * alternate loop and ten motes turn in the light, so the frame keeps
+ * breathing instead of going dead the moment the entrance finishes.
+ *
+ * The glows are deliberately NOT inside .hero__reveal: a clip-path clips
+ * its own children, so nested they would be cut by the sweep and by their
+ * own scale, which is not the same light. Siblings instead.
+ *
+ * Both layers are fenced twice: .has-js (set by main.tsx) so a page with
+ * no scripting shows everything, and prefers-reduced-motion: no-preference
+ * so motion-sensitive visitors never meet a hidden state to begin with.
+ * ================================================================== */
+
+/* Everything the sweep reveals. This is the element held back at load.
+ * Plain block layout: .hero is a grid with a single 1fr column, so this
+ * spans it exactly as its children did before the wrapper existed — the
+ * title still caps itself at 940px rather than shrinking to the width of
+ * its longest line. */
+.hero__reveal {
+  position: relative;
+  width: 100%;
+}
+
+/* A curtain pulled downward: the headline's own top edge. */
+@keyframes hero-sweep {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 0 90% 0);
+  }
+  45% {
+    opacity: 1;
+    clip-path: inset(0 0 30% 0);
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* The two halves of the light parting — not a fade. */
+@keyframes hero-part-plum {
+  from {
+    translate: 0 13%;
+    scale: 1.06;
+    opacity: 0.4;
+  }
+  to {
+    translate: 0 0;
+    scale: 1;
+    opacity: 1;
+  }
+}
+
+@keyframes hero-part-rose {
+  from {
+    translate: 0 -10%;
+    scale: 0.95;
+    opacity: 0.3;
+  }
+  to {
+    translate: 0 0;
+    scale: 1;
+    opacity: 1;
+  }
+}
 
 @media (prefers-reduced-motion: no-preference) {
   /* -- ARRIVAL -- */
 
+  .has-js .hero__reveal {
+    opacity: 0;
+    clip-path: inset(0 0 90% 0);
+    animation: hero-sweep 1.5s var(--ease-out) 0.2s forwards;
+  }
+
   .has-js .hero__glow--plum {
     animation:
-      hero-bloom 1.4s var(--ease-out) both,
-      hero-drift-plum 34s ease-in-out 1.6s infinite alternate;
+      hero-part-plum 1.6s var(--ease-out) both,
+      hero-drift-plum 34s ease-in-out 1.8s infinite alternate;
   }
 
   .has-js .hero__glow--rose {
     animation:
-      hero-bloom 1.4s var(--ease-out) 0.18s both,
-      hero-drift-rose 28s ease-in-out 1.8s infinite alternate;
+      hero-part-rose 1.6s var(--ease-out) 0.1s both,
+      hero-drift-rose 28s ease-in-out 2s infinite alternate;
   }
 
   .has-js .hero__line {
     animation: hero-rise 0.9s var(--ease-out) both;
   }
 
+  /* Deliberately later than before: the sweep is still uncovering the
+   * headline at 0.45s, so the lines must not arrive ahead of the light. */
   .has-js .hero__line--first {
-    animation-delay: 0.15s;
+    animation-delay: 0.45s;
   }
 
   .has-js .hero__line--second {
-    animation-delay: 0.35s;
+    animation-delay: 0.65s;
   }
 
   .has-js .hero__signature-inner {
-    animation: hero-rise 0.7s var(--ease-out) 0.75s both;
+    animation: hero-rise 0.7s var(--ease-out) 0.95s both;
+  }
+
+  .has-js .hero__motes {
+    animation: hero-rise 1.2s var(--ease-out) 1.3s both;
   }
 
   .has-js .hero__title-accent {
@@ -195,7 +275,7 @@
       infinite alternate;
   }
 
-  /* -- EXIT (unchanged behaviour) -- */
+  /* -- EXIT -- */
 
   .has-js .hero__title,
   .has-js .hero__signature {
@@ -212,18 +292,8 @@
   }
 }
 
-/* Bloom uses the independent scale/opacity properties so it composes
- * with the glow's scroll transform instead of overriding it. */
-@keyframes hero-bloom {
-  from {
-    opacity: 0;
-    scale: 0.94;
-  }
-  to {
-    opacity: 1;
-    scale: 1;
-  }
-}
+/* Ambient drift — the slow loop that runs after the entrance, so the
+ * frame keeps breathing instead of settling dead. */
 
 @keyframes hero-drift-plum {
   from {

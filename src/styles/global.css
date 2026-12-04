@@ -137,8 +137,15 @@ a {
 /* ---- Scroll reveal ----
  * Sections opt in with a data-reveal attribute; useReveal adds .is-in the
  * first time one enters the viewport. The section's top hairline draws
- * itself left to right and its heading arrives a beat later. Body copy,
- * cards and plates are deliberately left alone — they are simply there.
+ * itself left to right, then the section's content rises into the space
+ * that rule just opened — so the page reads as sections coming up to meet
+ * you rather than as you descending through a static one.
+ *
+ * The rise targets the section's Container, never the section itself:
+ * translating the section would drag its alternating background along and
+ * tear a seam against its neighbour. Cards and body copy are not staggered
+ * one by one either — the block moves as a single composed unit, which is
+ * the difference between a section arriving and a pile of tiles fading in.
  *
  * Both rules are fenced twice: .has-js (set by main.tsx) so a page with no
  * scripting shows everything, and prefers-reduced-motion: no-preference so
@@ -156,15 +163,19 @@ a {
     background-size: 100% 1px;
   }
 
-  .has-js [data-reveal] h2 {
+  /* The offset scales with the viewport so it always fits inside
+   * --section-pad-y, whose floor is 72px. transform gets the expressive
+   * ease-out — it lifts quickly and settles long — while opacity keeps the
+   * standard ease so the text never pops in ahead of its own movement. */
+  .has-js [data-reveal] > .container {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(clamp(2.5rem, 5vw, 3.5rem));
     transition:
-      opacity 500ms var(--ease) 120ms,
-      transform 500ms var(--ease) 120ms;
+      opacity 650ms var(--ease) 150ms,
+      transform 900ms var(--ease-out) 150ms;
   }
 
-  .has-js [data-reveal].is-in h2 {
+  .has-js [data-reveal].is-in > .container {
     opacity: 1;
     transform: none;
   }

@@ -85,23 +85,28 @@ export function Hero() {
         ))}
       </div>
 
-      <Container className="hero__inner">
-        <h1 className="hero__title" id="hero-title">
-          {/* Split into explicit lines so the arrival can be staggered
-              and the break is composed rather than accidental. Each
-              line still wraps on its own at narrow widths. */}
-          <span className="hero__line hero__line--first">
-            Every <em>thought</em> needs a
-          </span>
-          <span className="hero__line hero__line--second">
-            <em className="hero__title-accent">plate to be tasted</em>.
-          </span>
-        </h1>
+      {/* Everything else is held behind a curtain that pulls downward from
+          the headline's own top edge, so the light parts and the type
+          arrives inside it. */}
+      <div className="hero__reveal">
+        <Container className="hero__inner">
+          <h1 className="hero__title" id="hero-title">
+            {/* Split into explicit lines so the arrival can be staggered
+                and the break is composed rather than accidental. Each
+                line still wraps on its own at narrow widths. */}
+            <span className="hero__line hero__line--first">
+              Every <em>thought</em> needs a
+            </span>
+            <span className="hero__line hero__line--second">
+              <em className="hero__title-accent">plate to be tasted</em>.
+            </span>
+          </h1>
 
-        <p className="hero__signature">
-          <span className="hero__signature-inner">- Lucifer516-sudoer</span>
-        </p>
-      </Container>
+          <p className="hero__signature">
+            <span className="hero__signature-inner">- Lucifer516-sudoer</span>
+          </p>
+        </Container>
+      </div>
     </section>
   )
 }
