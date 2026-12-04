@@ -182,3 +182,47 @@ criteria.
   `DECISIONS.md` / `AGENTS.md` record (`DESIGN.md` is deliberately not
   committed; `IDEA.md` is the user's idea doc, kept beside the repo but not
   part of the shipped site).
+
+## Phase 10 — Whole-page parallax theme
+
+Scope: add scroll-linked parallax on decorative layers across all 7 sections.
+Content (text, cards, inputs) never moves. See `docs/SPEC-PARALLAX.md`.
+
+No test framework exists and `SPEC-PARALLAX.md` forbids new dependencies, so
+the parallax math is a pure, exported function covered by an assert-based
+self-check run with plain `node` (not a test runner).
+
+- [ ] **10.1** Pure parallax math: `parallaxOffset(scrollY, speed, clampPx)`
+      exported from a new module, plus an assert-based self-check covering
+      zero scroll, mid scroll, clamped bounds, negative scroll, and speed 0.
+      Test: `node` self-check exits 0 with all asserts passing.
+- [ ] **10.2** `useParallax` hook: rAF-throttled scroll listener; reads
+      `--speed` from each `[data-parallax-layer]`; writes clamped
+      `translateY` via inline style; guards `prefers-reduced-motion: reduce`
+      and touch (`@media (hover: none)`) by skipping; cleans up listeners.
+      Test: hook present, sections opt in via `data-parallax`.
+- [ ] **10.3** Opt all 7 sections in: add `data-parallax` to each section in
+      `App.tsx`; add `data-parallax-layer` + `--speed` to decorative elements
+      (glows, hairlines, icons/emblems) per section CSS.
+      Test: grep counts 7 `data-parallax` and ≥7 `data-parallax-layer`.
+- [ ] **10.4** Parallax CSS: `will-change: transform` on layers; contain
+      layout/paint so drifting layers never cause overflow; layers clamped to
+      container.
+      Test: build clean; `overflow-x: hidden` on body retained.
+- [ ] **10.5** Coexistence with hero exit: hero glows parallax at
+      `--speed: 0.15` while the hero line keeps its `--hero-progress` exit;
+      no property conflict (separate elements / independent properties).
+      Test: build clean; inspect Hero.css/Hero.tsx.
+- [ ] **10.6** Re-verify: `npm run typecheck`, `npm run lint`, `npm run build`,
+      plus the parallax self-check — all exit 0.
+      Test: run all; assert zero errors.
+- [ ] **10.7** Commit all changes on `main` and push to GitHub.
+      Test: `git status` clean after commit; `git push origin main` succeeds.
+
+## Divergences from Phase 10
+
+- **Tests:** no test runner installed; parallax math covered by an
+  assert-based self-check executed with `node`, per the no-new-dependencies
+  constraint.
+- **Touch disable:** handled via `@media (hover: none)` in CSS and a
+  `matchMedia` guard in the hook; no separate touch library.
