@@ -4,7 +4,7 @@ import './Anatomy.css'
 
 export function Anatomy() {
   return (
-    <section className="anatomy" id="anatomy" aria-labelledby="anatomy-title" data-reveal>
+    <section className="anatomy" id="anatomy" aria-labelledby="anatomy-title" data-reveal data-parallax>
       <Container className="anatomy__inner">
         <header className="anatomy__head">
           <p className="anatomy__label">Product Dissection</p>
@@ -19,7 +19,7 @@ export function Anatomy() {
 
         <div className="anatomy__grid">
           {/* Left: the dissected plate */}
-          <article className="anatomy-card">
+          <article className="anatomy-card" data-parallax-layer data-speed="0.08" data-clamp="30">
             <div className="anatomy-card__callout anatomy-card__callout--head">
               <div className="anatomy-card__ident">
                 <span className="anatomy-card__eyebrow">

@@ -15,7 +15,7 @@ export function Pillars() {
   const [plate, shelves, quill, salon] = PILLARS
 
   return (
-    <section className="pillars" id="pillars" aria-labelledby="pillars-title" data-reveal>
+    <section className="pillars" id="pillars" aria-labelledby="pillars-title" data-reveal data-parallax>
       <Container className="pillars__inner">
         <header className="pillars__head">
           <div className="pillars__heading">
@@ -34,7 +34,7 @@ export function Pillars() {
           {/* A — The Private Thought Plate */}
           <article className="pillar pillar--a">
             <div className="pillar__head">
-              <span className="pillar__icon">
+              <span className="pillar__icon" data-parallax-layer data-speed="0.10" data-clamp="25">
                 <Icon name={CHAMBERS[0].icon} width={17} height={15} />
               </span>
               <div className="pillar__meta">
@@ -61,7 +61,7 @@ export function Pillars() {
           {/* B — Living Bookshelves */}
           <article className="pillar pillar--b">
             <div className="pillar__head">
-              <span className="pillar__icon">
+              <span className="pillar__icon" data-parallax-layer data-speed="0.10" data-clamp="25">
                 <Icon name={CHAMBERS[1].icon} width={15} height={18} />
               </span>
               <div className="pillar__meta">
@@ -87,7 +87,7 @@ export function Pillars() {
           {/* C — The Distraction-Free Quill */}
           <article className="pillar pillar--c">
             <div className="pillar__head">
-              <span className="pillar__icon">
+              <span className="pillar__icon" data-parallax-layer data-speed="0.10" data-clamp="25">
                 <Icon name={CHAMBERS[2].icon} width={15} height={13} />
               </span>
               <div className="pillar__meta">
@@ -109,7 +109,7 @@ export function Pillars() {
           {/* D — The Public Salon (kept per user decision: Figma wins) */}
           <article className="pillar pillar--d">
             <div className="pillar__head">
-              <span className="pillar__icon">
+              <span className="pillar__icon" data-parallax-layer data-speed="0.10" data-clamp="25">
                 <Icon name={CHAMBERS[3].icon} width={17} height={17} />
               </span>
               <div className="pillar__meta">

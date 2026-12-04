@@ -4,7 +4,7 @@ import './Tenets.css'
 
 export function Tenets() {
   return (
-    <section className="tenets" id="tenets" aria-labelledby="tenets-title" data-reveal>
+    <section className="tenets" id="tenets" aria-labelledby="tenets-title" data-reveal data-parallax>
       <Container className="tenets__inner">
         <header className="tenets__head">
           <p className="tenets__label">
@@ -37,7 +37,7 @@ export function Tenets() {
             </article>
           ))}
 
-          <article className="tenet tenet--peace">
+          <article className="tenet tenet--peace" data-parallax-layer data-speed="0.08" data-clamp="30">
             <div className="tenet__top">
               <div className="tenet__head-row">
                 <span className="tenet__numeral tenet__numeral--pale" aria-hidden="true">

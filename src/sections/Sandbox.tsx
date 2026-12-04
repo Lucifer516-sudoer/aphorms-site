@@ -37,7 +37,7 @@ export function Sandbox() {
   }
 
   return (
-    <section className="sandbox" id="sandbox" aria-labelledby="sandbox-title" data-reveal>
+    <section className="sandbox" id="sandbox" aria-labelledby="sandbox-title" data-reveal data-parallax>
       <Container className="sandbox__inner">
         <header className="sandbox__head">
           <p className="sandbox__label">Interactive Trial</p>
@@ -50,7 +50,7 @@ export function Sandbox() {
           </p>
         </header>
 
-        <div className="sandbox-card">
+        <div className="sandbox-card" data-parallax-layer data-speed="0.05" data-clamp="20">
           <div className="sandbox-card__head">
             <p className="sandbox-card__status">
               <span className="sandbox-card__dot" aria-hidden="true" />

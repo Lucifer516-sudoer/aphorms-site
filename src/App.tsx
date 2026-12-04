@@ -7,10 +7,12 @@ import { Sandbox } from './sections/Sandbox'
 import { Tenets } from './sections/Tenets'
 import { Anatomy } from './sections/Anatomy'
 import { DualRitual } from './sections/DualRitual'
+import { useParallax } from './hooks/useParallax'
 import { useReveal } from './hooks/useReveal'
 
 export function App() {
   useReveal()
+  useParallax()
 
   return (
     <>

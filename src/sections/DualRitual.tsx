@@ -27,7 +27,7 @@ function Bullets({ items }: { items: string[] }) {
 
 export function DualRitual() {
   return (
-    <section className="ritual" id="ritual" aria-labelledby="ritual-title" data-reveal>
+    <section className="ritual" id="ritual" aria-labelledby="ritual-title" data-reveal data-parallax>
       <Container className="ritual__inner">
         <header className="ritual__head">
           <p className="ritual__label">The Dual Ritual</p>
@@ -42,7 +42,7 @@ export function DualRitual() {
 
         <div className="ritual__grid">
           {/* Reader */}
-          <article className="ritual-card">
+          <article className="ritual-card" data-parallax-layer data-speed="0.06" data-clamp="25">
             <header className="ritual-card__head">
               <p className="ritual-card__label">
                 <Icon name="icon-reader" width={20} height={16} />
@@ -70,7 +70,7 @@ export function DualRitual() {
           </article>
 
           {/* Writer */}
-          <article className="ritual-card">
+          <article className="ritual-card" data-parallax-layer data-speed="0.06" data-clamp="25">
             <header className="ritual-card__head">
               <p className="ritual-card__label">
                 <Icon name="icon-writer" width={18} height={18} />

@@ -37,8 +37,14 @@ export function Invitation() {
   }
 
   return (
-    <section className="invite" id="invitation" aria-labelledby="invite-title" data-reveal>
-      <span className="invite__halo" aria-hidden="true" />
+    <section className="invite" id="invitation" aria-labelledby="invite-title" data-reveal data-parallax>
+      <span
+        className="invite__halo"
+        aria-hidden="true"
+        data-parallax-layer
+        data-speed="0.12"
+        data-clamp="50"
+      />
 
       <Container className="invite__inner">
         <span className="invite__emblem" aria-hidden="true">

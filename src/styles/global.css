@@ -195,3 +195,14 @@ a {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ---- Parallax layers ---- */
+/* Decorative layers drift on scroll via the independent `translate`
+ * property, which composes with any `transform` already on the element
+ * (e.g. the hero glow's scroll exit) instead of clobbering it. `contain:
+ * paint` keeps each layer clipped to its own box so a drifted layer can
+ * never paint outside its section and cause overflow. */
+[data-parallax-layer] {
+  will-change: translate;
+  contain: paint;
+}
